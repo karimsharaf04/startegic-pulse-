@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+
+  --color-oc-blue: #005696;
+  --color-oc-blue-dark: #003a66;
+  --color-oc-orange: #f36c21;
+  --color-oc-orange-dark: #cc5210;
+  --color-oc-bg: #f1f5f9;
+  --color-oc-gray-light: #f8fafc;
+  
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+}
+
+@layer base {
+  body {
+    @apply bg-oc-bg text-slate-900 font-sans antialiased;
+  }
+}
+
+.oc-card {
+  @apply bg-white rounded-2xl border border-slate-200/60 shadow-sm overflow-hidden transition-all duration-300;
+}
+
+.oc-card:hover {
+  @apply shadow-md border-slate-300/60;
+}
+
+.oc-floating-nav {
+  @apply flex items-center gap-1 bg-white/90 backdrop-blur-md px-2 py-2 rounded-full border border-slate-200 shadow-xl;
+}
+
+.oc-nav-item {
+  @apply px-5 py-2 rounded-full text-xs font-bold uppercase tracking-widest text-slate-400 transition-all;
+}
+
+.oc-nav-item.active {
+  @apply bg-oc-blue text-white shadow-lg;
+}
+
+.oc-header {
+  @apply bg-white border-b-2 border-oc-orange/10 sticky top-0 z-50;
+}
+
+.oc-pill {
+  @apply px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border transition-all;
+}
+
+.oc-pill-orange {
+  @apply border-oc-orange text-oc-orange hover:bg-oc-orange hover:text-white;
+}
+
+.oc-pill-blue {
+  @apply border-oc-blue text-oc-blue hover:bg-oc-blue hover:text-white;
+}
+
+.oc-gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-oc-blue to-oc-blue-dark;
+}
+
+/* Custom scrollbar to match premium feel */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-slate-100;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full hover:bg-slate-400 transition-colors;
+}
